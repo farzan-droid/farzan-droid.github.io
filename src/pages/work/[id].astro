@@ -1,0 +1,30 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import StudioStudy from '../../components/StudioStudy.astro';
+import { publicPath } from '../../lib/paths.mjs';
+
+export async function getStaticPaths() {
+  const works = await getCollection('work', ({ data }) => data.detail);
+  return works.map((work) => ({ params: { id: work.id }, props: { work } }));
+}
+const { work } = Astro.props;
+const { Content } = await render(work);
+const url = (path: string) => publicPath(path, import.meta.env.BASE_URL);
+---
+<Base title={work.data.title} description={work.data.description}>
+  <a class="back-link case-back" href={url('/work/')}>← All selected work</a>
+  <header class="subhead case-heading">
+    <span class="eyebrow">STUDIO NOTE / {work.data.category}</span>
+    <h1>{work.data.title}<em> — together.</em></h1>
+    <p>{work.data.description}</p>
+  </header>
+  <article class="case-study">
+    <div class="case-cover">
+      {work.data.presentation === 'typographic' ? <StudioStudy /> : work.data.image && <img src={url(work.data.image)} alt={work.data.imageAlt} />}
+      <dl class="case-facts"><div><dt>My role</dt><dd>{work.data.role}</dd></div><div><dt>Context</dt><dd>Collaborative studio practice</dd></div></dl>
+    </div>
+    <div class="case-copy"><Content /></div>
+  </article>
+  <a class="back-link" href={url('/work/')}>← Continue exploring</a>
+</Base>

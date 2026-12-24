@@ -1,62 +1,71 @@
 ---
-import { getEntry, getCollection } from 'astro:content';
-import Base from '../layouts/Base.astro';
-import Tile from '../components/Tile.astro';
 import { publicPath } from '../lib/paths.mjs';
-
-const bio = await getEntry('profile', 'bio');
-if (!bio) throw new Error('Missing profile/bio.md');
-const works = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
-const featured = works.find((entry) => entry.data.featured);
 const url = (path: string) => publicPath(path, import.meta.env.BASE_URL);
+const art = (name: string) => url(`/resume/${name}.webp`);
+const portfolio = 'https://drive.google.com/file/d/1mC3PEK64U-0WmiBWmmCVU_oWTC50jxNJ/view?usp=sharing';
+const phone = 'tel:+989127682864';
+const pdf = url('/cv/Faarzan-CV-1405.pdf');
 ---
-<Base>
-  <div class="folio-meta"><span>PORTFOLIO <span class="quiet">/</span> EST. IN CURIOSITY</span><span>SCROLL TO EXPLORE <span aria-hidden="true">↓</span></span></div>
-  <div class="bento home-grid">
-    <Tile label="00 / INTRODUCTION" class="hero">
-      <div class="hero-inner">
-        <p class="hero-overline">GRAPHIC DESIGNER <span class="asterisk" aria-hidden="true">✳</span> GOVACHO CO-FOUNDER</p>
-        <h1>Farzan <em>Shiati</em><span class="surname">Balasbaneh<span class="name-dot">.</span></span></h1>
-        <p class="hero-subtitle" lang="fa" dir="rtl">فرزان شیعتی بلسینه</p>
-        <p class="hero-copy">{bio.data.intro}</p>
-        <a class="action-link" href={url('/work/')}>Explore selected work <span aria-hidden="true">↗</span></a>
-      </div>
-      <div class="hero-corner" aria-hidden="true">F<span>✳</span></div>
-    </Tile>
-
-    <Tile label="01 / THE HUMAN" tone="cream" class="portrait">
-      <div class="portrait-frame"><img src={url('/portrait.webp')} width="248" height="359" alt="Black and white portrait of Farzan, with the graphic mark from his résumé" /></div>
-      <span class="portrait-caption">HELLO, I’M FARZAN <span aria-hidden="true">↗</span></span>
-    </Tile>
-
-    {featured && <Tile label="02 / FIRST LOOK" href={url('/work/')} tone="orange" class="feature">
-      <div class="feature-art"><img src={url(featured.data.image)} width="1019" height="1336" loading="lazy" alt={featured.data.imageAlt} /></div>
-      <div class="feature-text"><span class="eyebrow">A PAGE FROM MY WORLD</span><h2>{featured.data.title}</h2><p>{featured.data.description}</p></div>
-    </Tile>}
-
-    <Tile label="03 / HOW I THINK" tone="mint" class="manifesto">
-      <div class="manifesto-art" aria-hidden="true"><span class="dash-orbit"></span><span class="orbit-text">A LITTLE<br />OUT OF<br />THE BOX.</span><span class="orbit-star">✳</span></div>
-      <h2>Make it<br />feel <em>alive.</em></h2>
-      <p>Brand identities, motion-minded graphics, and the details that make a world feel lived in.</p>
-    </Tile>
-
-    <Tile label="04 / THE STUDIO" href="https://govachocom.vercel.app/team/" tone="brown" class="studio" external>
-      <span class="studio-kicker">SMALL WORLDS. BIG IDEAS.</span>
-      <div class="studio-mid"><span class="studio-logotype">govacho<span>®</span></span><img src={url('/pixel.webp')} alt="" width="243" height="131" loading="lazy" /></div>
-      <p>Co-founder & graphic designer at an independent game studio.</p>
-    </Tile>
-
-    <Tile label="05 / THE PERSON" href={url('/about/')} tone="dark" class="about-teaser">
-      <span class="drawn-star" aria-hidden="true">✱</span>
-      <h2>A little<br />about <em>me.</em></h2>
-      <p>Get to know the person behind the pixels.</p>
-    </Tile>
-
-    <Tile label="06 / ONE PAGE" href={url('/cv/Faarzan-CV-1405.pdf')} tone="cream" class="resume" external>
-      <span class="resume-art" aria-hidden="true">F<span>↗</span></span>
-      <h2>My résumé,<br />in full color.</h2>
-      <p>Open the original graphic CV (PDF).</p>
-    </Tile>
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#484848" />
+  <title>Farzan Shiati Balasbaneh — Graphic Designer | فرزان شیعتی بلسینه</title>
+  <meta name="description" content="A visual introduction to Farzan Shiati Balasbaneh, graphic designer and Govacho co-founder. رزومه و نمونه‌کارهای فرزان شیعتی بلسینه" />
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  <link rel="icon" href={url('/favicon.svg')} />
+</head>
+<body>
+<main dir="ltr">
+  <h1 class="sr">Farzan Shiati Balasbaneh — Graphic Designer · فرزان شیعتی بلسینه</h1>
+  <div id="poster" class="poster" lang="en">
+    <img width="2520" height="4480" src={art('poster')} alt="Farzan’s bilingual graphic résumé, with a portrait, pixel illustration, experience, education and skills. Select Work Experience to read the text." fetchpriority="high" />
+    <a class="name" href={url('/about/')} aria-label="About Farzan"></a>
+    <a class="date" href={pdf} aria-label="Open original résumé PDF"></a>
+    <a class="experience" href="#read" aria-label="Read experience in Persian"></a>
+    <a class="school" href="#education" aria-label="Read education in Persian"></a>
+    <a class="face" href={url('/about/')} aria-label="About me"></a>
+    <a class="show" href={portfolio} aria-label="Show Portfolio — Farzan-Portfolio-1405.pdf"></a>
+    <a class="figure" href={url('/work/')} aria-label="Selected work"></a>
+    <a class="call" href={phone} aria-label="Call Farzan"></a>
   </div>
-  <div class="endnote"><span>01 — A PORTFOLIO IN PROGRESS</span><span>MORE PROJECTS TO COME <span aria-hidden="true">✳</span></span></div>
-</Base>
+  <article id="read" dir="rtl">
+    <img src={art('title')} width="1398" height="348" alt="فرزان شیعتی بلسینه، طراح گرافیک · ۱۴۰۵" />
+    <h2 class="sr">تجربهٔ کاری</h2>
+    <section><h3>مدیر گرافیک دیزاین · گروه بازرگانی نیک آیین <time>۱۴۰۴</time></h3>
+      <p>در تیم کوچک و جوان نیک آیین، بازسازی و ری‌برندینگ شرکت به من سپرده شد. با توجه به نیازهای بازار توانستیم ساختار نیرومندی در هویت بصری برند به وجود بیاوریم، شیوه‌های بسته‌بندی ابزار و اکسسوری‌های دیجیتال را آزمایش کردیم و هماهنگی خوبی در پروسهٔ تولید با استفاده از ابزارهای هوش مصنوعی گوناگون به دست آوردیم.</p>
+      <p>همچنین تجربه‌ای کوتاه (سه ماه) اما کارآمد نیز در ابتدای سال ۲۰۲۴ به عنوان طراح ارشد در شرکت اسکار، شرکت مادر برندهایی نظیر پورودو و پاورولوجی، داشته‌ام.</p></section>
+    <section><h3>سرپرست گرافیک دیزاین · اندیشمندان برتر <time>۱۴۰۳</time></h3>
+      <p>نزدیک‌تر شدن به سازوکار AI و رباتیک در همکاری با نخبگان این رشته، استانداردهای جهانی، آشنایی بیشتر با وب دیزاین و SEO و همچنین ساختار دانش‌بنیان در اندیشمندان برتر دستاوردهای بسیار ارزشمندی را برایم به همراه داشته است.</p></section>
+    <section><h3>سرپرست گرافیک دیزاین · استدیو انیمیشن درنگیتی <time>۱۴۰۲</time></h3>
+      <p>درنگیتی یک استارت‌آپ ساخت انیمیشن فوتبالی است که خوشبختانه هنگام پوست‌اندازی آن با نشان باریکی شاور در بخش مارکتینگ بودم. درنگی بود تا بتوانم به بار نشستن یک ایده را با چشم‌هام ببینم و در آن هم‌پیمان باشم. نخستین کارگردانی موشن گرافیک، بودن در یک سازوکار بین‌المللی، شناخت کار گروهی در ساخت انیمیشن، پر و بال دادن به استراتژی سازمانی‌ـ‌دیداری در سایهٔ گروه و نگهداری برند آیدنتیتی در اندازه‌ها و جایگاه‌های گوناگون نمایشی، دیزاین نام، کپی‌رایتینگ و کاراکتر برند چندی از این توشه است.</p></section>
+    <div class="pair" dir="ltr" id="education">
+      <img src={art('school')} alt="تحصیلات: گرافیک در هنرستان فارابی کرج، دیپلم هنر از هنرستان هنرهای زیبا کرج، گواهینامه انیمیشن از آموزشگاه مکتب، کارشناسی گرافیک دانشگاه سمنان و کارشناسی ارشد گرافیک دانشگاه سوره تهران. زبان انگلیسی." />
+      <div><a href={url('/about/')}><img src={art('portrait')} alt="دربارهٔ فرزان" /></a><a href={portfolio}><img src={art('show')} alt="Show Portfolio" /></a></div>
+    </div>
+    <img src={art('about')} alt="About me · لوگو، طراحی هویت بصری، کاراکتر، پوستر، تصویرسازی، کاور، بسته‌بندی، طراحی گرافیک بازی" />
+    <section><h2 class="sr">دربارهٔ من</h2>
+      <p>من <strong>فرزان شیعتی بلسینه</strong> هستم؛ از کودکی همیشه در کار ساختن و پرداختن و چیدن بودم؛ از ۱۹ سال پیش که هنرستانی شدم، پرسه‌های گوناگون و رنگارنگی در هنر زدم ولی همیشه دیزاینر بودن! واکاوی و موشکافی؛ چه ریشه‌یابی و پیدا کردن واژه‌ها یا بازوبسته کردن تکه‌های یک دستگاه باشد چه نمودارها و پیوست‌ها در گرافیک دیزاین برایم شورانگیز و تازه است. با این رویکرد در سال‌های گذشته جست‌وجوهای فراوانی داشتم ولی دیزاین یکپارچه همواره در بالای فهرست بوده است. من به دیزاین پژوهش‌گرایانه باور دارم، شاید پیدا کردن راه‌ها و برخورد با رازهای تازه پیچیده باشد اما من بازیگوشانه به دنبال چالش‌ها و کشف هزارتوها هستم.</p>
+      <p><strong>پروژه‌ها (گوشه‌ای از ۱۶ سال):</strong> بیش از ۱۰۰ پروژهٔ هویت بصری و طراحی لوگو / چند کاور آلبوم موسیقی / آموزگار دوره‌های UNDP: بازاریابی و گرافیک / طراح و محقق کتاب / پایان‌نامه با رویکرد بازآفرینی در تصویرسازی و بازی رومیزی / چندین پوستر فرهنگی، نمایشگاهی و فیلم / طراحی و تولید بازی‌های رومیزی / یونیفرم مجله و روزنامه / چندین کاور و صفحه‌آرایی کتاب / طراحی کاراکتر و تصویرسازی / آموزگار بازی و نمایش کودک.</p></section>
+    <div class="tools" dir="ltr"><div><img src={art('skills')} alt="Illustrator, Photoshop, InDesign, Premiere, After Effects" /><img src={art('tools')} alt="ENFJ · Skills Section · Procreate, Analog Design" /></div><a href={url('/work/')}><img src={art('figure')} alt="Selected work" /></a></div>
+    <a href={phone}><img src={art('contact')} alt="تماس با فرزان ۰۹۱۲۷۶۸۲۸۶۴" /></a>
+    <img src={art('hobbies')} alt="Cyclist, puzzle, 8-bit, gadgeteer, lifelong learner, WCT, fixer" />
+  </article>
+  <nav lang="en" aria-label="Portfolio links">
+    <a href={portfolio}>Show Portfolio ↗</a><a href={url('/work/')}>Work</a><a href={url('/work/govacho/')} aria-label="Govacho — Collaborative studio work">Govacho</a><a href={pdf}>CV PDF ↗</a><a class="reader" href="#read" lang="fa">نسخهٔ خوانا</a><a class="original" href="#poster" lang="fa">نسخهٔ اصلی</a>
+  </nav>
+</main>
+</body>
+</html>
+<style>
+  *{box-sizing:border-box}body{margin:0;background:#494949; color:#211f20}main{max-width:1440px;margin:auto}img,a{display:block}img{width:100%;height:auto}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .poster{position:relative}.poster a{position:absolute;border-radius:2cqw}.poster a:hover,.poster a:focus-visible{outline:3px dashed #191919;outline-offset:-5px;box-shadow:0 0 0 3px #fefbd8;background:#fff2}
+  .name{inset:3.55% 5.8% auto 28%;height:6%}.date{inset:9.8% 5.8% auto auto;width:10.6%;height:5.9%}.experience{inset:9.8% auto auto 39.2%;width:32.9%;height:5.9%}.school{inset:16% auto auto 5.9%;width:32.8%;height:6%}.face{inset:53.5% auto auto 61.4%;width:21.8%;height:18.5%}.show{inset:72.2% auto auto 5.9%;width:21.7%;height:12.3%}.figure{inset:53.5% 5.8% auto auto;width:10.6%;height:24.7%}.call{inset:84.7% auto auto 5.9%;width:44%;height:6%}
+  article,.original{display:none}article{max-width:720px;margin:auto;padding:14px 2%;font:16px/2 Tahoma,sans-serif;gap:5px;background:linear-gradient(#2225 1px,transparent 1px),linear-gradient(90deg,#2225 1px,transparent 1px),#494949;background-size:12px 12px}section{background:#fefbd8;padding:1.3em;border-radius:18px}h3,p{margin:0;font-size:1em}p+p{margin-top:1em}time{color:#89400e;white-space:nowrap}.pair,.tools{display:grid;grid-template-columns:3fr 2fr;gap:4px}.pair>div,.tools>div{display:grid;gap:4px}.tools{grid-template-columns:10.7fr 1fr}.tools a{position:relative}.tools a img{position:absolute;inset:0}.tools a::after{content:'';position:absolute;inset:0 -6px}.tools img,.pair img{height:100%;object-fit:fill}nav{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;padding:0 10px 28px}nav a{font:bold 15px/1.4 monospace;border-radius:12px;padding:13px;background:#fefbd8;color:#211f20;text-decoration:none}nav a:first-child,nav a:hover{background:#eea04e}a:focus-visible{outline:3px solid white;outline-offset:2px}
+  @media(max-width:900px){body:not(:has(#poster:target)) .poster,.reader{display:none}article{display:grid}.original{display:block}}
+  main:has(:target) .poster,main:has(:target) .reader{display:none}main:has(:target) article{display:grid}main:has(:target) .original{display:block}
+  main:has(#poster:target) .poster,main:has(#poster:target) .reader{display:block}main:has(#poster:target) article,main:has(#poster:target) .original{display:none}
+  @media print{nav,article{display:none!important}.poster{display:block!important}.poster img{height:97vh;width:auto;max-width:100%;margin:auto;object-fit:contain}}
+</style>

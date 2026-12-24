@@ -12,7 +12,7 @@ test('homepage has a real intro, featured work and working relative navigation',
   assert.match(page, /A visual introduction/);
   assert.ok(page.includes(`href="${base}work/"`));
   assert.ok(page.includes(`href="${base}cv/Faarzan-CV-1405.pdf"`));
-  assert.ok(page.includes(`src="${base}portrait.webp"`));
+  assert.ok(page.includes(`src="${base}resume/portrait.webp"`));
 });
 
 test('selected work and about routes exist as static Pages output', () => {

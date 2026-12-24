@@ -4,7 +4,7 @@ category: Personal / graphic résumé
 description: A compact visual introduction built around a grid, bright labels and characterful type.
 image: /work/visual-resume.webp
 imageAlt: Graphic résumé with charcoal grid, cream panels, orange labels, a monochrome portrait and pixel illustration.
-featured: true
+featured: false
 order: 1
 ---
 
