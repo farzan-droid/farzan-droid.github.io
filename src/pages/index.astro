@@ -1,4 +1,5 @@
 ---
+import LiquidSkills from '../components/LiquidSkills.astro';
 import { publicPath } from '../lib/paths.mjs';
 const url = (path: string) => publicPath(path, import.meta.env.BASE_URL);
 const art = (name: string) => url(`/resume/${name}.webp`);
@@ -27,6 +28,7 @@ const pdf = url('/cv/Faarzan-CV-1405.pdf');
     <a class="experience" href="#read" aria-label="Read experience in Persian"></a>
     <a class="school" href="#education" aria-label="Read education in Persian"></a>
     <a class="face" href={url('/about/')} aria-label="About me"></a>
+    <LiquidSkills poster />
     <a class="show" href={portfolio} aria-label="Show Portfolio — Farzan-Portfolio-1405.pdf"></a>
     <a class="figure" href={url('/work/')} aria-label="Selected work"></a>
     <a class="call" href={phone} aria-label="Call Farzan"></a>
@@ -49,7 +51,7 @@ const pdf = url('/cv/Faarzan-CV-1405.pdf');
     <section><h2 class="sr">دربارهٔ من</h2>
       <p>من <strong>فرزان شیعتی بلسینه</strong> هستم؛ از کودکی همیشه در کار ساختن و پرداختن و چیدن بودم؛ از ۱۹ سال پیش که هنرستانی شدم، پرسه‌های گوناگون و رنگارنگی در هنر زدم ولی همیشه دیزاینر بودن! واکاوی و موشکافی؛ چه ریشه‌یابی و پیدا کردن واژه‌ها یا بازوبسته کردن تکه‌های یک دستگاه باشد چه نمودارها و پیوست‌ها در گرافیک دیزاین برایم شورانگیز و تازه است. با این رویکرد در سال‌های گذشته جست‌وجوهای فراوانی داشتم ولی دیزاین یکپارچه همواره در بالای فهرست بوده است. من به دیزاین پژوهش‌گرایانه باور دارم، شاید پیدا کردن راه‌ها و برخورد با رازهای تازه پیچیده باشد اما من بازیگوشانه به دنبال چالش‌ها و کشف هزارتوها هستم.</p>
       <p><strong>پروژه‌ها (گوشه‌ای از ۱۶ سال):</strong> بیش از ۱۰۰ پروژهٔ هویت بصری و طراحی لوگو / چند کاور آلبوم موسیقی / آموزگار دوره‌های UNDP: بازاریابی و گرافیک / طراح و محقق کتاب / پایان‌نامه با رویکرد بازآفرینی در تصویرسازی و بازی رومیزی / چندین پوستر فرهنگی، نمایشگاهی و فیلم / طراحی و تولید بازی‌های رومیزی / یونیفرم مجله و روزنامه / چندین کاور و صفحه‌آرایی کتاب / طراحی کاراکتر و تصویرسازی / آموزگار بازی و نمایش کودک.</p></section>
-    <div class="tools" dir="ltr"><div><img src={art('skills')} alt="Illustrator, Photoshop, InDesign, Premiere, After Effects" /><img src={art('tools')} alt="ENFJ · Skills Section · Procreate, Analog Design" /></div><a href={url('/work/')}><img src={art('figure')} alt="Selected work" /></a></div>
+    <div class="tools" dir="ltr"><div><div style="position:relative"><img src={art('skills')} alt="Illustrator, Photoshop, InDesign, Premiere, After Effects" /><LiquidSkills /></div><img src={art('tools')} alt="ENFJ · Skills Section · Procreate, Analog Design" /></div><a href={url('/work/')}><img src={art('figure')} alt="Selected work" /></a></div>
     <a href={phone}><img src={art('contact')} alt="تماس با فرزان ۰۹۱۲۷۶۸۲۸۶۴" /></a>
     <img src={art('hobbies')} alt="Cyclist, puzzle, 8-bit, gadgeteer, lifelong learner, WCT, fixer" />
   </article>
